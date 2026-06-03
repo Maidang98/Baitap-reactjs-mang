@@ -1,6 +1,7 @@
 export default function ProductItem({
     product,
     setStateModal,
+    addToCart,
   }) {
     return (
       <div className="col-12 col-sm-6 col-lg-4">
@@ -22,15 +23,27 @@ export default function ProductItem({
               ${product.price}
             </p>
   
-            <button
-              className="btn btn-dark mt-auto view-btn"
-              onClick={() => setStateModal(product)}
-              data-bs-toggle="modal"
-              data-bs-target="#productModal"
-            >
-              View Detail
-            </button>
-  
+            <div className="mt-auto">
+
+                <button
+                  className="btn btn-success w-100 mb-2"
+                  onClick={() => addToCart(product)}
+                >
+                  <i className="bi bi-cart-plus me-2"></i>
+                  Add To Cart
+                </button>
+
+                <button
+                  className="btn btn-dark w-100"
+                  onClick={() => setStateModal(product)}
+                  data-bs-toggle="modal"
+                  data-bs-target="#productModal"
+                >
+                  View Detail
+                </button>
+
+              </div>
+                
           </div>
         </div>
       </div>

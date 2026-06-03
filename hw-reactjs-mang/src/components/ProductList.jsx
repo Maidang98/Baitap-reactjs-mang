@@ -3,6 +3,7 @@ import ProductItem from "./ProductItem";
 export default function ProductList({
   productsData,
   setStateModal,
+  addToCart,
 }) {
   return (
     <div className="row g-4">
@@ -12,6 +13,7 @@ export default function ProductList({
             key={product.id}
             product={product}
             setStateModal={setStateModal}
+            addToCart={addToCart}
           />
         );
       })}
